@@ -6,6 +6,23 @@
     <title>Desafio do Pirata</title>
     <link rel="stylesheet" href="css/style.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script>
+        function iniciarJogo() {
+            var nivel = document.getElementById('nivel').value
+
+            if(nivel === '') {
+                alert('Selecione um nível para iniciar o jogo')
+                return false
+            }
+
+             // Salva o nível no localStorage
+            localStorage.setItem('nivelJogo', nivel)
+
+            // Redireciona para a página do jogo
+            window.location.href = "app.html"
+
+        }
+    </script>
 </head>
 <body>
     <div class="container">
@@ -14,22 +31,31 @@
                 <img src="img/desafio-pirata.png" width="600">
 
             </div>
-
-        </div>
-        <div class="row">
-            <div class="d-flex justify-content-center">
-                <button type="button" class="btn btn btn-dark btn-lg" onclick="window.location.href = 'app.html'">Jogar</button>
-
+            <div class="row">
+                <div class="col">
+                    <div class="d-flex justify-content-center">
+                        <div class="mb-2">
+                            <select class="form-control" id="nivel">
+                                <option value="">-- Selecione o nível --</option>
+                                <option value="normal">Normal</option>
+                                <option value="dificil">Difícil</option>
+                                <option value="chucknorris">Chuck Norris</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
             </div>
 
+
+            <div class="row">
+                <div class="col">
+                    <div class="d-flex justify-content-center">
+                        <button type="button" class="btn btn-danger btn-lg" onclick="iniciarJogo()" >Iniciar Jogo</button>
+                    </div>
+                </div>
+            </div>
         </div>
-
-    </div>
-    <audio id="tema" src="midia/tema_inicial.mp3" autoplay controls loop></audio>
-
-
-<body>
-    
+        <audio id="tema" src="midia/tema_inicial.mp3" autoplay controls loop></audio>
 </body>
 
 </html>
