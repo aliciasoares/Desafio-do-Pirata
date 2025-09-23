@@ -14,11 +14,13 @@
         <img id="v1" src="img/coracao_cheio.png" alt="">
         <img id="v2" src="img/coracao_cheio.png" alt="">
         <img id="v3" src="img/coracao_cheio.png" alt="">
-
     </div>
+
     <div class="cronometro">
         Tempo restante : <span id="cronometro"></span>
-
+    </div>
+    <div class="ranking">
+        Chapéus Coletados : <span id="moscas_mortas"></span>
     </div>
 
    </div>
@@ -26,10 +28,11 @@
         document.getElementById('cronometro').innerHTML = tempo;
         setInterval(function(){
             posicaoRandomica();
-        },1000);
+        },criaMosquitoTempo);
     </script>
 <audio id="tema" src="midia/tema-jogo.mp3" autoplay controls loop></audio>
         
 </body>
 
 </html>
+
