@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja do Pirata</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="text-center p-4 bg-dark text-light">
+    <h1>🏴‍☠️ Loja do Pirata</h1>
+    <h4>Chapéus disponíveis: <span id="saldo"></span></h4>
+
+    <div class="container mt-4">
+        <div class="row">
+
+            <!-- vida extra -->
+            <div class="col-md-4">
+                <div class="card p-3 bg-secondary text-light">
+                    <h5> Vida Adicional</h5>
+                    <p> Custa 30 chapéus</p>
+                    <button class="btn btn-danger" onclick="comprarVida()">Comprar</button>
+                </div>
+            </div>
+
+            <!-- atrasar o tempo-->
+            <div class="col-md-4">
+                <div class="card p-3 bg-secondary text-light">
+                    <h5> Poder de Atraso</h5>
+                    <p> Custa 25 chapéus</p>
+                    <button class="btn btn-danger" onclick="comprarAtraso()">Comprar</button>
+                </div>
+            </div>
+
+            <!-- temas -->
+            <div class="col-md-4">
+                <div class="card p-3 bg-secondary text-light">
+                    <h5> Tema: Praia</h5>
+                    <p> Custa 40 chapéus</p>
+                    <button class="btn btn-warning" onclick="comprarTema('praia')">Comprar</button>
+                </div>
+                <div class="card p-3 bg-secondary text-light mt-2">
+                    <h5> Tema: Noite</h5>
+                    <p> Custa 40 chapéus</p>
+                    <button class="btn btn-warning" onclick="comprarTema('noite')">Comprar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="btn btn-light mt-4" onclick="window.location.href='index.html'">Voltar</button>
+
+    <script>
+        let saldo = parseInt(localStorage.getItem('chapeus')) || 0;
+        document.getElementById('saldo').innerText = saldo;
+
+        function atualizarSaldo() {
+            localStorage.setItem('chapeus', saldo);
+            document.getElementById('saldo').innerText = saldo;
+        }
+
+        function comprarVida() {
+            if (saldo >= 30) {
+                saldo -= 30;
+                let extras = parseInt(localStorage.getItem('vidasExtras')) || 0;
+                localStorage.setItem('vidasExtras', extras + 1);
+                alert('Você ganhou +1 vida!');
+                atualizarSaldo();
+            } else alert('Chapéus insuficientes!');
+        }
+
+        function comprarAtraso() {
+            if (saldo >= 25) {
+                saldo -= 25;
+                localStorage.setItem('poderAtraso', 'true');
+                alert(' O jogo ficou mais lento!');
+                atualizarSaldo();
+            } else alert('Chapéus insuficientes!');
+        }
+
+        function comprarTema(tema) {
+            if (saldo >= 40) {
+                saldo -= 40;
+                localStorage.setItem('tema', tema);
+                alert('Tema alterado com sucesso!');
+
+                atualizarSaldo();
+                document.body.style.backgroundImage = tema === 'praia' ? "url('img/fundo_praia.jpg')" :
+                                                       "url('img/fundo_noite.jpg')";
+                document.body.style.backgroundSize = 'cover';
+                document.body.style.backgroundRepeat = 'no-repeat';
+            } else alert('Chapéus insuficientes!');
+        }
+    </script>
+</body>
+</html>

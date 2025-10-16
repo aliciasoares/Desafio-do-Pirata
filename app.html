@@ -6,35 +6,59 @@
     <title>Desafio do Pirata</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="javaScript/jogo.js"></script>
+
+    <script>
+        function aplicarTemaGlobal() {
+            const tema = localStorage.getItem('tema') || 'padrao';
+            let fundo = '';
+
+            switch (tema) {
+                case 'praia':
+                    fundo = "url('img/fundo_praia.jpg')";
+                    break;
+                case 'noite':
+                    fundo = "url('img/fundo_noite.jpg')";
+                    break;
+                default:
+                    fundo = "url('img/fundo_padrao.jpg')";
+            }
+
+            document.body.style.backgroundImage = fundo;
+            document.body.style.backgroundSize = 'cover';
+            document.body.style.backgroundRepeat = 'no-repeat';
+            document.body.style.backgroundPosition = 'center';
+        }
+    </script>
 </head>
 
-<body onresize="ajustaTamanhoPalcoJogo()">
-   <div class="painel">
-    <div class="vidas">
-        <img id="v1" src="img/coracao_cheio.png" alt="">
-        <img id="v2" src="img/coracao_cheio.png" alt="">
-        <img id="v3" src="img/coracao_cheio.png" alt="">
+<body onresize="ajustaTamanhoPalcoJogo()" onload="aplicarTema()">
+
+    <div class="painel">
+        <div class="vidas">
+            <img id="v1" src="img/coracao_cheio.png">
+            <img id="v2" src="img/coracao_cheio.png">
+            <img id="v3" src="img/coracao_cheio.png">
+        </div>
+
+        <div class="cronometro">
+            Tempo restante: <span id="cronometro"></span>
+        </div>
+
+        <div class="ranking">
+            Chapéus coletados: <span id="moscas_mortas"></span>
+        </div>
     </div>
 
-    <div class="cronometro">
-        Tempo restante : <span id="cronometro"></span>
-    </div>
-    <div class="ranking">
-        Chapéus Coletados : <span id="moscas_mortas"></span>
-    </div>
-
-   </div>
     <script>
         document.getElementById('cronometro').innerHTML = tempo;
-        setInterval(function(){
+        document.getElementById('moscas_mortas').innerHTML = localStorage.getItem('chapeus') || 0;
+
+        setInterval(function() {
             posicaoRandomica();
-        },criaMosquitoTempo);
+        }, criaMosquitoTempo);
     </script>
-<audio id="tema" src="midia/tema-jogo.mp3" autoplay controls loop></audio>
-        
+
+    <audio id="tema" src="midia/tema-jogo.mp3" autoplay controls loop></audio>
 </body>
 
 </html>
-
-
-
